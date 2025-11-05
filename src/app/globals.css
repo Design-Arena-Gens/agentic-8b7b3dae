@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@custom-media --dark (prefers-color-scheme: dark);
+
+body {
+  color: #e9ecf7;
+  background-color: #04050a;
+  background-image: radial-gradient(
+      circle at 10% 10%,
+      rgba(255, 36, 66, 0.08),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(47, 230, 255, 0.12),
+      transparent 45%
+    ),
+    linear-gradient(160deg, #04050a 0%, #060b18 45%, #08021b 100%);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' fill-opacity='0.5'%3E%3Cpath d='M0 0h160v160H0z'/%3E%3Cpath stroke='%23ffffff' stroke-opacity='0.04' stroke-width='0.5' d='M0 8h160M0 24h160M0 40h160M0 56h160M0 72h160M0 88h160M0 104h160M0 120h160M0 136h160M0 152h160M8 0v160M24 0v160M40 0v160M56 0v160M72 0v160M88 0v160M104 0v160M120 0v160M136 0v160M152 0v160'/%3E%3C/g%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (--dark) {
+  body {
+    background-image: radial-gradient(
+        circle at 12% 20%,
+        rgba(255, 36, 66, 0.12),
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 10%,
+        rgba(123, 97, 255, 0.18),
+        transparent 40%
+      ),
+      radial-gradient(
+        circle at 50% 60%,
+        rgba(47, 230, 255, 0.12),
+        transparent 45%
+      ),
+      linear-gradient(145deg, #02040a 0%, #030715 40%, #06091c 100%);
+  }
+}
